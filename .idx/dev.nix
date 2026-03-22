@@ -15,6 +15,8 @@
     extensions = [
       "Dart-Code.flutter"
       "Dart-Code.dart-code"
+      "ritwickdey.LiveServer" 
+      "Google.gemini-code-assistant"
     ];
     workspace = {
       # Runs when a workspace is first created with this `dev.nix` file

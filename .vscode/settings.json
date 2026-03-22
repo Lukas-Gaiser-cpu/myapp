@@ -1,3 +1,5 @@
 {
-  "IDX.agenticWorkspace": true
+  "IDX.agenticWorkspace": true,
+  "geminicodeassist.enableTelemetry": false,
+  "geminicodeassist.codeGenerationPaneViewEnabled": true
 }
