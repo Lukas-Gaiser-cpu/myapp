@@ -7,24 +7,33 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:myapp/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zigarren_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  testWidgets('ZigarrenApp smoke test', (WidgetTester tester) async {
+    // Mock SharedPreferences to prevent errors in test environment
+    SharedPreferences.setMockInitialValues({});
+
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const ZigarrenApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // The app shows a loading indicator initially.
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Advance the timer to skip the loading delay (500ms in the app code).
+    await tester.pump(const Duration(milliseconds: 501));
+
+    // Pump one more time to rebuild the widget after the delay.
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Now, the main screen (CigarListScreen) should be displayed.
+    expect(find.byType(CigarListScreen), findsOneWidget);
+
+    // Verify that the search bar is present.
+    expect(find.widgetWithText(TextField, 'Suchen'), findsOneWidget);
+
+    // Verify that the floating action button with the add icon is present.
+    expect(find.widgetWithIcon(FloatingActionButton, Icons.add), findsOneWidget);
   });
 }
