@@ -457,7 +457,7 @@ class _CigarListScreenState extends State<CigarListScreen> {
                     TextField(
                       controller: priceController,
                       decoration: const InputDecoration(labelText: "Preis (€)"),
-                      keyboardType: TextInputType.numberWithOptions(
+                      keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
                     ),
