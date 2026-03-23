@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:convert';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'statistics_screen.dart'; // Import the statistics screen
 
 // 1. DAS MODELL: Hier definieren wir, was eine Zigarre ist.
 class Cigar {
@@ -865,6 +866,17 @@ class _CigarListScreenState extends State<CigarListScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => LogbookScreen(logbook: _logbook)),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.show_chart),
+              title: const Text('Statistiken'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => StatisticsScreen()),
                 );
               },
             ),
